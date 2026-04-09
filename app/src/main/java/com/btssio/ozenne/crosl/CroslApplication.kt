@@ -4,6 +4,7 @@ import android.app.Application
 import com.btssio.ozenne.crosl.data.AppDatabase
 import com.btssio.ozenne.crosl.data.repository.FormationRepository
 import com.btssio.ozenne.crosl.data.repository.UserRepository
+import com.btssio.ozenne.crosl.data.repository.InscriptionRepository
 
 /**
  * Classe Application personnalisée. 
@@ -17,4 +18,6 @@ class CroslApplication : Application() {
     val userRepository by lazy { UserRepository(database.userDao()) }
     
     val formationRepository by lazy { FormationRepository(database.formationDao()) }
+    
+    val inscriptionRepository by lazy { InscriptionRepository(database.inscriptionDao()) }
 }

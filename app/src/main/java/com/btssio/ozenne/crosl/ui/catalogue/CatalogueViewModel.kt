@@ -5,7 +5,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.asLiveData
-import com.btssio.ozenne.crosl.data.model.Formation
+import androidx.lifecycle.switchMap
+import com.btssio.ozenne.crosl.data.model.FormationWithSessions
 import com.btssio.ozenne.crosl.data.repository.FormationRepository
 
 /**
@@ -14,20 +15,26 @@ import com.btssio.ozenne.crosl.data.repository.FormationRepository
  */
 class CatalogueViewModel(private val repository: FormationRepository) : ViewModel() {
 
-    // On utilise un MutableLiveData pour le domaine sélectionné
-    private val _selectedDomaine = MutableLiveData<String?> (null)
-    
-    // La liste des formations observée en temps réel. 
-    // Si _selectedDomaine change, on pourrait utiliser switchMap pour filtrer en base.
-    // Pour l'instant, on récupère tout et on filtrera au niveau de l'affichage ou via une requête simple.
-    val allFormations: LiveData<List<Formation>> = repository.getAllFormations().asLiveData()
+    data class FilterState(
+        val domaine: String? = null,
+        val startDate: String? = null,
+        val endDate: String? = null
+    )
 
-    /**
-     * Filtre les formations par domaine.
-     * Si domaine est null ou "Tous", on récupère tout.
-     */
+    private val _filterState = MutableLiveData(FilterState())
+
+    val allFormations: LiveData<List<FormationWithSessions>> = _filterState.switchMap { state ->
+        repository.getFormationsFiltered(state.domaine, state.startDate, state.endDate).asLiveData()
+    }
+
     fun filterByDomaine(domaine: String?) {
-        _selectedDomaine.value = if (domaine == "Tous") null else domaine
+        val current = _filterState.value ?: FilterState()
+        _filterState.value = current.copy(domaine = if (domaine == "Tous") null else domaine)
+    }
+
+    fun filterByDateRange(startDate: String?, endDate: String?) {
+        val current = _filterState.value ?: FilterState()
+        _filterState.value = current.copy(startDate = startDate, endDate = endDate)
     }
 }
 

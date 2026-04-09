@@ -12,8 +12,5 @@ data class Formation(
     val titre: String,
     val domaine: String,
     val description: String,
-    val cout: Double,
-    val date: String,
-    val lieu: String,
-    val placesDisponibles: Int
+    val cout: Double
 )

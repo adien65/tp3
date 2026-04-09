@@ -2,6 +2,8 @@ package com.btssio.ozenne.crosl.data.repository
 
 import com.btssio.ozenne.crosl.data.dao.FormationDao
 import com.btssio.ozenne.crosl.data.model.Formation
+import com.btssio.ozenne.crosl.data.model.FormationWithSessions
+import com.btssio.ozenne.crosl.data.model.Session
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -10,20 +12,27 @@ import kotlinx.coroutines.flow.Flow
 class FormationRepository(private val formationDao: FormationDao) {
 
     /**
-     * Récupère toutes les formations sous forme de Flow (flux de données en temps réel).
+     * Récupère toutes les formations avec leurs sessions.
      */
-    fun getAllFormations(): Flow<List<Formation>> = formationDao.getAllFormations()
+    fun getAllFormations(): Flow<List<FormationWithSessions>> = formationDao.getAllFormationsWithSessions()
 
     /**
-     * Récupère les formations filtrées par domaine.
+     * Récupère une formation spécifique avec ses sessions.
      */
-    fun getFormationsByDomaine(domaine: String): Flow<List<Formation>> = 
-        formationDao.getFormationsByDomaine(domaine)
+    fun getFormationWithSessionsById(formationId: Int): Flow<FormationWithSessions> =
+        formationDao.getFormationWithSessionsById(formationId)
 
     /**
-     * Insère une liste de formations (utile pour l'initialisation).
+     * Récupère les formations filtrées par domaine et/ou dates.
      */
-    suspend fun insertFormations(formations: List<Formation>) {
-        formationDao.insertAll(formations)
+    fun getFormationsFiltered(domaine: String?, startDate: String?, endDate: String?): Flow<List<FormationWithSessions>> = 
+        formationDao.getFormationsFiltered(domaine, startDate, endDate)
+
+    /**
+     * Insère une liste de formations et de sessions (utile pour l'initialisation).
+     */
+    suspend fun insertFormationsAndSessions(formations: List<Formation>, sessions: List<Session>) {
+        val ids = formationDao.insertAllFormations(formations)
+        // ... Logique manuelle si needed, mais AppDatabase gère l'init.
     }
 }

@@ -9,15 +9,18 @@ import com.btssio.ozenne.crosl.data.dao.FormationDao
 import com.btssio.ozenne.crosl.data.dao.UserDao
 import com.btssio.ozenne.crosl.data.model.Formation
 import com.btssio.ozenne.crosl.data.model.User
+import com.btssio.ozenne.crosl.data.model.Inscription
+import com.btssio.ozenne.crosl.data.model.Session
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-@Database(entities = [Formation::class, User::class], version = 1, exportSchema = false)
+@Database(entities = [Formation::class, User::class, Session::class, Inscription::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun formationDao(): FormationDao
     abstract fun userDao(): UserDao
+    abstract fun inscriptionDao(): InscriptionDao
 
     companion object {
         @Volatile
@@ -30,6 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "crosl_database"
                 )
+                .fallbackToDestructiveMigration()
                 .addCallback(DatabaseCallback(context))
                 .build()
                 INSTANCE = instance
@@ -61,37 +65,38 @@ abstract class AppDatabase : RoomDatabase() {
             )
             userDao.insertUser(testUser)
 
-            // Quelques formations de test
-            val list = listOf(
-                Formation(
-                    titre = "Gestion comptable d'une association",
-                    domaine = "Gestion",
-                    description = "Principes de comptabilité associative, suivi budgétaire...",
-                    cout = 120.0,
-                    date = "2025-10-05",
-                    lieu = "Nancy - Maison régionale des sports",
-                    placesDisponibles = 20
-                ),
-                Formation(
-                    titre = "Initiation à la gestion associative",
-                    domaine = "Gestion",
-                    description = "Les bases pour gérer votre association sereinement.",
-                    cout = 80.0,
-                    date = "2025-10-12",
-                    lieu = "Metz - Maison des associations",
-                    placesDisponibles = 15
-                ),
-                Formation(
-                    titre = "Maitriser le logiciel GestClub",
-                    domaine = "Informatique",
-                    description = "Formation complète sur l'outil de gestion de club.",
-                    cout = 150.0,
-                    date = "2025-11-15",
-                    lieu = "Metz - Salle informatique",
-                    placesDisponibles = 10
-                )
+            val formation1 = Formation(
+                titre = "Gestion comptable d'une association sportive",
+                domaine = "Gestion",
+                description = "Principes de comptabilité associative, suivi budgétaire, obligations légales.",
+                cout = 120.0
             )
-            formationDao.insertAll(list)
+
+            val formation2 = Formation(
+                titre = "Initiation à la gestion associative",
+                domaine = "Gestion",
+                description = "Les bases pour gérer votre association sereinement.",
+                cout = 80.0
+            )
+
+            val formation3 = Formation(
+                titre = "Maitriser le logiciel GestClub",
+                domaine = "Informatique",
+                description = "Formation complète sur l'outil de gestion de club.",
+                cout = 150.0
+            )
+            
+            // Insert formations and get their IDs
+            val ids = formationDao.insertAllFormations(listOf(formation1, formation2, formation3))
+            
+            val sessions = listOf(
+                Session(formationId = ids[0].toInt(), date = "2025-10-05", lieu = "Nancy - Maison régionale des sports", placesMax = 20, dateLimite = "2025-09-25"),
+                Session(formationId = ids[0].toInt(), date = "2025-12-10", lieu = "Metz - Maison des associations", placesMax = 15, dateLimite = "2025-11-30"),
+                Session(formationId = ids[1].toInt(), date = "2025-10-12", lieu = "Metz - Maison des associations", placesMax = 20, dateLimite = "2025-10-01"),
+                Session(formationId = ids[2].toInt(), date = "2025-10-19", lieu = "Metz - Salle informatique", placesMax = 10, dateLimite = "2025-10-10")
+            )
+            
+            formationDao.insertAllSessions(sessions)
         }
     }
 }

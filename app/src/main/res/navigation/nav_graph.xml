@@ -21,7 +21,21 @@
         android:id="@+id/catalogueFragment"
         android:name="com.btssio.ozenne.crosl.ui.catalogue.CatalogueFragment"
         android:label="Catalogue"
-        tools:layout="@layout/fragment_catalogue" />
+        tools:layout="@layout/fragment_catalogue">
+        <action
+            android:id="@+id/action_catalogueFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.btssio.ozenne.crosl.ui.detail.DetailFragment"
+        android:label="Détail"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="formationId"
+            app:argType="integer" />
+    </fragment>
 
     <fragment
         android:id="@+id/profileFragment"

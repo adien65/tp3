@@ -5,15 +5,15 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.btssio.ozenne.crosl.data.model.Formation
+import com.btssio.ozenne.crosl.data.model.FormationWithSessions
 import com.btssio.ozenne.crosl.databinding.ItemFormationBinding
 
 /**
  * Adapter pour afficher la liste des formations dans un RecyclerView.
  * Utilise ListAdapter pour des mises à jour performantes avec DiffUtil.
  */
-class FormationAdapter(private val onClick: (Formation) -> Unit) :
-    ListAdapter<Formation, FormationAdapter.FormationViewHolder>(FormationDiffCallback) {
+class FormationAdapter(private val onClick: (FormationWithSessions) -> Unit) :
+    ListAdapter<FormationWithSessions, FormationAdapter.FormationViewHolder>(FormationDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FormationViewHolder {
         val binding = ItemFormationBinding.inflate(
@@ -30,29 +30,39 @@ class FormationAdapter(private val onClick: (Formation) -> Unit) :
 
     class FormationViewHolder(
         private val binding: ItemFormationBinding,
-        val onClick: (Formation) -> Unit
+        val onClick: (FormationWithSessions) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(formation: Formation) {
+        fun bind(item: FormationWithSessions) {
             binding.apply {
-                tvFormationTitle.text = formation.titre
-                tvFormationPrice.text = "${formation.cout.toInt()} €"
-                tvFormationLocation.text = formation.lieu
-                tvFormationDate.text = formation.date
-                tvPlaces.text = "${formation.placesDisponibles} places"
-                chipCategory.text = formation.domaine
+                tvFormationTitle.text = item.formation.titre
+                tvFormationPrice.text = "${item.formation.cout.toInt()} €"
+                chipCategory.text = item.formation.domaine
                 
-                root.setOnClickListener { onClick(formation) }
+                val firstSession = item.sessions.minByOrNull { it.date }
+                if (firstSession != null) {
+                    tvFormationLocation.text = firstSession.lieu
+                    tvFormationDate.text = firstSession.date
+                    val totalPlaces = item.sessions.sumOf { it.placesMax }
+                    tvPlaces.text = "$totalPlaces places"
+                } else {
+                    tvFormationLocation.text = "Non défini"
+                    tvFormationDate.text = "Non définie"
+                    tvPlaces.text = "0 places"
+                }
+                tvSessionsLink.text = "${item.sessions.size} sessions ->"
+                
+                root.setOnClickListener { onClick(item) }
             }
         }
     }
 
-    object FormationDiffCallback : DiffUtil.ItemCallback<Formation>() {
-        override fun areItemsTheSame(oldItem: Formation, newItem: Formation): Boolean {
-            return oldItem.id == newItem.id
+    object FormationDiffCallback : DiffUtil.ItemCallback<FormationWithSessions>() {
+        override fun areItemsTheSame(oldItem: FormationWithSessions, newItem: FormationWithSessions): Boolean {
+            return oldItem.formation.id == newItem.formation.id
         }
 
-        override fun areContentsTheSame(oldItem: Formation, newItem: Formation): Boolean {
+        override fun areContentsTheSame(oldItem: FormationWithSessions, newItem: FormationWithSessions): Boolean {
             return oldItem == newItem
         }
     }
