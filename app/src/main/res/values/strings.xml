@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">CROSL</string>
+    <string name="title_formations">Formations CROSL</string>
+    <string name="please_login">Veuillez vous connecter</string>
+    <string name="hint_username">Identifiant</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="btn_login">SE CONNECTER</string>
+    
+    <string name="nav_catalogue">Catalogue</string>
+    <string name="nav_profil">Profil</string>
+    
+    <string name="filter_all">Tous</string>
+    <string name="filter_gestion">Gestion</string>
+    <string name="filter_info">Informatique</string>
+    <string name="filter_dev">Développement</string>
+    
+    <string name="date_from">Du</string>
+    <string name="date_to">Au</string>
+    
+    <string name="info_title">INFORMATIONS</string>
+    <string name="cost_label">Coût</string>
+    <string name="content_label">Contenu</string>
+    <string name="sessions_title">SESSIONS</string>
+    <string name="btn_unregister">Se désinscrire</string>
+    <string name="btn_register">S\'inscrire</string>
+    
+    <string name="my_info">MES INFORMATIONS</string>
+    <string name="my_registrations">MES INSCRIPTIONS</string>
+    <string name="email_label">Email</string>
+    <string name="association_label">Association</string>
+    <string name="function_label">Fonction</string>
+    <string name="status_validated">Validée</string>
+</resources>
