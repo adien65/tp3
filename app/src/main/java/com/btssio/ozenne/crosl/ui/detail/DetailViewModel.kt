@@ -29,10 +29,10 @@ class DetailViewModel(
 
     // Surveiller les inscriptions de l'utilisateur actif
     val userInscriptions: LiveData<List<Inscription>> = 
-        inscriptionRepository.getInscriptionsByUserId(currentUser?.id ?: -1).asLiveData()
+        inscriptionRepository.getInscriptionsByUserId(currentUser?.identifiant ?: "").asLiveData()
 
     fun toggleInscription(sessionId: Int, isInscribed: Boolean) {
-        val userId = currentUser?.id ?: return
+        val userId = currentUser?.identifiant ?: return
         viewModelScope.launch {
             if (isInscribed) {
                 inscriptionRepository.removeInscription(userId, sessionId)

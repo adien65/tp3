@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.btssio.ozenne.crosl.data.dao.FormationDao
 import com.btssio.ozenne.crosl.data.dao.UserDao
+import com.btssio.ozenne.crosl.data.dao.InscriptionDao
 import com.btssio.ozenne.crosl.data.model.Formation
 import com.btssio.ozenne.crosl.data.model.User
 import com.btssio.ozenne.crosl.data.model.Inscription

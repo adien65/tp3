@@ -17,7 +17,7 @@ class ProfileViewModel(
     val currentUser: User? = userRepository.loggedInUser
 
     val userInscriptions: LiveData<List<InscriptionDetails>>? =
-        currentUser?.id?.let {
+        currentUser?.identifiant?.let {
             inscriptionRepository.getInscriptionDetails(it).asLiveData()
         }
 }

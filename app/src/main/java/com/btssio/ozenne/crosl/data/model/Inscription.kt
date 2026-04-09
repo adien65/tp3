@@ -10,7 +10,7 @@ import androidx.room.PrimaryKey
     foreignKeys = [
         ForeignKey(
             entity = User::class,
-            parentColumns = ["id"],
+            parentColumns = ["identifiant"],
             childColumns = ["userId"],
             onDelete = ForeignKey.CASCADE
         ),
@@ -22,12 +22,13 @@ import androidx.room.PrimaryKey
         )
     ],
     indices = [
-        Index(value = ["userId", "sessionId"], unique = true)
+        Index(value = ["userId", "sessionId"], unique = true),
+        Index(value = ["sessionId"])
     ]
 )
 data class Inscription(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val userId: Int,
+    val userId: String,
     val sessionId: Int,
     val statut: String = "Validée"
 )

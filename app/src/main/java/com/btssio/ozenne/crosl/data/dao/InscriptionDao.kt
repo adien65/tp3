@@ -14,10 +14,10 @@ interface InscriptionDao {
     suspend fun insertInscription(inscription: Inscription)
 
     @Query("DELETE FROM inscriptions WHERE userId = :userId AND sessionId = :sessionId")
-    suspend fun deleteInscription(userId: Int, sessionId: Int)
+    suspend fun deleteInscription(userId: String, sessionId: Int)
     
     @Query("SELECT * FROM inscriptions WHERE userId = :userId")
-    fun getInscriptionsByUserId(userId: Int): Flow<List<Inscription>>
+    fun getInscriptionsByUserId(userId: String): Flow<List<Inscription>>
 
     @Query("""
         SELECT f.titre AS formationTitre, s.date AS sessionDate, f.domaine AS domaine, i.statut AS statut 
@@ -26,5 +26,5 @@ interface InscriptionDao {
         INNER JOIN formations f ON s.formationId = f.id 
         WHERE i.userId = :userId
     """)
-    fun getInscriptionDetails(userId: Int): Flow<List<InscriptionDetails>>
+    fun getInscriptionDetails(userId: String): Flow<List<InscriptionDetails>>
 }
